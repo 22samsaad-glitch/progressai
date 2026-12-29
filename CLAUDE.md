@@ -31,11 +31,11 @@ python3 -m http.server 3000
 CSS custom properties live in `:root` at the top of the `<style>` block in `index.html`. Single source of truth — change values there and they propagate.
 
 - Background: `#FFFFFF` (`--bg`), soft alt: `#F7F6F5` (`--bg-soft`)
-- Text: near-black `#0A0E14` (`--ink`), soft: `#69645E`, faint: `#A39E97`
-- Accent blue: `#2D6FF0` (`--blue`), deep `#1A5BD9`, tint `#E8EFFE`
+- Text: near-black `#0A0E14` (`--ink`), soft: `#69645E`, faint: `#736E68` (darkened from #A39E97 for WCAG AA contrast)
+- Accent blue: `#2462E6` (`--blue`, darkened from #2D6FF0 for 4.5:1 contrast), deep `#1A5BD9`, tint `#E8EFFE`
 - Lines: `#EDEBE8` (`--line`), softer `#F4F2EF`
 - Radii: `--radius: 20px`, `--radius-lg: 32px`. Buttons use `12px` (rectangular with soft corners).
-- Fonts: **Headland One** (serif, headings) + **Geist** (sans, body) via Google Fonts.
+- Fonts: **Headland One** (serif, headings) + **Geist** (sans, body), **self-hosted** in `/fonts/` (woff2 + OFL licence files; `@font-face` at the top of `styles.css` and in `/fonts/fonts.css` for the thank-you pages). Do NOT re-add Google Fonts links: the site makes zero third-party requests, which is what lets the cookie policy say "no tracking" and avoids a cookie banner.
 
 Dark sections (stat strip, final CTA) use pure `#0A0E14` — not warm brown.
 
@@ -43,7 +43,7 @@ Dark sections (stat strip, final CTA) use pure `#0A0E14` — not warm brown.
 
 ProgressAI is an **AI partner for small HVAC shops**. Consulting, not software: no custom code. Ladder: free first look, then a $500 assessment that finds the main bottleneck, then an optional monthly partnership where we rebuild one bottleneck at a time with AI (written procedures, Claude Skills the team uses, features turned on in tools they already have, training) and measure the result. HVAC-only. **Rules:** no founder photo/name/bio, no fabricated testimonials/reviews/client results, no em dashes, never "done for you" or "our solutions", no tool vendor names or their prices (field-software names in the form options are OK), no turnaround for the paid assessment (only the free look's "usually around five business days"). Name is always "ProgressAI" (no space). Service area: Quebec and Ontario.
 
-**Pricing = 4 cards** (`.tiers`, 4 columns desktop, 2 under 980px, 1 under 560px), in order (smallest to largest): Free First Look $0 ("Start here"), Full Assessment $500 (`.tier.popular`, "Most popular" / "Le plus choisi", includes a 30-day check-in), Monthly partnership (`#partnership`, $1,000/month, $750/month first 3 months after the assessment, 3-month minimum), Custom (from ~$1,500). Prices CAD, taxes extra. FR prices use "1 000 $" format. How it works has 4 steps plus an optional 5th (`.step-optional`, full width) for the partnership.
+**Pricing = 4 cards** (`.tiers`, 4 columns desktop, 2 under 980px, 1 under 560px), in order (smallest to largest): Free First Look $0 ("Start here"), Full Assessment $500 (`.tier.popular`, "Recommended" / "Recommandé", NOT "Most popular", which is an unsupported claim with no clients yet; includes a 30-day check-in), Monthly partnership (`#partnership`, $1,000/month, $750/month first 3 months after the assessment, 3-month minimum), Custom (from ~$1,500). Prices CAD, taxes extra. FR prices use "1 000 $" format. How it works has 4 steps plus an optional 5th (`.step-optional`, full width) for the partnership.
 
 **Config constants** live at the top of the inline `<script>`: `TALLY_FORM_URL` (still a placeholder `REPLACE_ME` — swap for the real Tally intake link; all `[data-cta="tally"]` buttons + the Process step-1 link auto-wire to it with a `?tier=` param) and `AUDIT_TURNAROUND_DAYS`.
 
@@ -109,3 +109,11 @@ The site had a client-side language toggle (FR | EN) in the nav, right of the `.
 - Match existing patterns rather than refactoring.
 - Don't change copy, colors, fonts, or section order unless asked.
 - Logo file is `progressai_logo_hd.png`. If swapping, keep the same filename or update both nav and footer `<img src>`.
+
+## Legal pages, privacy and accessibility (added Dec 2026)
+
+- Legal pages, EN + FR, all linked from the footer of every page: `privacy.html` / `fr/confidentialite.html`, `terms.html` / `fr/conditions.html`, `refund-policy.html` / `fr/remboursement.html`, `cookies.html` / `fr/temoins.html`, `accessibility.html` / `fr/accessibilite.html`. They use `.legal` styles at the bottom of `styles.css`. If an offer, price, refund rule, data provider or tool changes, update the matching legal page in BOTH languages and bump its "Last updated" date.
+- The site uses no cookies, analytics, pixels, localStorage or third-party scripts/fonts. Adding any of these (including Cloudflare/Google analytics) requires updating the cookie + privacy policies first, and a consent banner if the tool identifies or tracks visitors (Quebec Law 25: off by default).
+- Form notice (`.step-consent`) must keep: purpose, FormSubmit (US) transfer, "never sell", access/correct/delete, link to privacy policy.
+- Accessibility rules: keep the skip link + `<main id="main">`, visible `:focus-visible` outlines, text contrast >= 4.5:1, in-text links underlined, radio cards auto-advance only on pointer clicks (never on keyboard/arrow keys), `.js .reveal` (content must stay visible with JS off). Run axe-core on new pages before shipping.
+- No unsupported claims: no "most popular", "most common thing we find", "typically", client counts, results or stats until there are real clients to back them.

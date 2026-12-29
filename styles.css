@@ -1,3 +1,37 @@
+/* Fonts are self-hosted (SIL Open Font License, see /fonts/OFL-*.txt) so no visitor data goes to Google. */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('/fonts/geist-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('/fonts/geist-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Headland One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/headland-one-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Headland One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/headland-one-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 *,*::before,*::after { box-sizing: border-box; }
   html,body { margin:0; padding:0; }
   body {
@@ -19,10 +53,10 @@
     --bg-soft: #F7F6F5;
     --ink: #0A0E14;
     --ink-soft: #69645E;
-    --ink-faint: #A39E97;
+    --ink-faint: #736E68; /* darkened from #A39E97 for 4.5:1 contrast */
     --line: #EDEBE8;
     --line-soft: #F4F2EF;
-    --blue: #2D6FF0;
+    --blue: #2462E6; /* darkened from #2D6FF0 for 4.5:1 contrast on white and #F7F6F5 */
     --blue-deep: #1A5BD9;
     --blue-tint: #E8EFFE;
     --radius: 20px;
@@ -409,9 +443,10 @@
   .faq.open .faq-icon::before, .faq.open .faq-icon::after { background: #fff; }
   .faq.open .faq-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
   .faq-a {
-    max-height: 0; overflow: hidden;
-    transition: max-height .5s cubic-bezier(.2,.7,.2,1);
+    max-height: 0; overflow: hidden; visibility: hidden;
+    transition: max-height .5s cubic-bezier(.2,.7,.2,1), visibility 0s linear .5s;
   }
+  .faq.open .faq-a { visibility: visible; transition: max-height .5s cubic-bezier(.2,.7,.2,1), visibility 0s; }
   .faq-a-inner {
     padding: 0 0 28px;
     color: var(--ink-soft);
@@ -588,18 +623,18 @@
   .footer-meta { color: var(--ink-soft); font-size: 14px; }
   .footer-copy { color: var(--ink-faint); font-size: 13px; }
 
-  .reveal {
+  .js .reveal {
     opacity: 0;
     transform: translateY(28px);
     transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
     transition-delay: var(--delay, 0s);
     will-change: opacity, transform;
   }
-  .reveal.in {
+  .js .reveal.in {
     opacity: 1; transform: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
   }
 
   .menu-btn {
@@ -628,11 +663,11 @@
   .mobile-drawer {
     position: fixed; inset: 88px 0 0 0;
     background: #fff; z-index: 99;
-    transform: translateY(-12px); opacity: 0; pointer-events: none;
-    transition: opacity .3s ease, transform .3s ease;
+    transform: translateY(-12px); opacity: 0; pointer-events: none; visibility: hidden;
+    transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
     border-top: 1px solid var(--line);
   }
-  .mobile-drawer.open { opacity: 1; transform: none; pointer-events: auto; }
+  .mobile-drawer.open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .3s ease, transform .3s ease, visibility 0s; }
   .mobile-drawer ul {
     list-style: none; padding: 30px var(--gutter); margin: 0;
     display: flex; flex-direction: column; gap: 6px;
@@ -741,8 +776,8 @@
   .ba-card h3 { font-size: 20px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
   .ba-card svg { display: block; width: 100%; height: auto; border-radius: 12px; }
   .ba-caption { margin-top: 18px; color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
-  .ba-tagbad { color: #E5484D; font-weight: 600; }
-  .ba-taggood { color: #2F9E44; font-weight: 600; }
+  .ba-tagbad { color: #C93A3F; font-weight: 600; }
+  .ba-taggood { color: #237A36; font-weight: 600; }
   @media (max-width: 640px) { .ba-grid { grid-template-columns: 1fr; } }
 
   /* ---------- Done-for-you ---------- */
@@ -757,3 +792,51 @@
   .dfy-card p { color: rgba(255,255,255,.72); font-size: 18px; line-height: 1.6; max-width: 620px; margin: 0 auto 32px; }
   .dfy-card .btn-primary { background: #fff; color: var(--ink); }
   .dfy-card .btn-primary:hover { background: var(--blue); color: #fff; }
+
+  /* ---------- Accessibility ---------- */
+  .skip-link {
+    position: absolute; left: 16px; top: -100px; z-index: 1000;
+    background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px;
+    font-size: 15px; font-weight: 500;
+  }
+  .skip-link:focus { top: 16px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible,
+  input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 3px solid var(--blue); outline-offset: 3px;
+  }
+  .final a:focus-visible, .final button:focus-visible, .final input:focus-visible, .final textarea:focus-visible { outline-color: #fff; }
+  .step-form .opt-card input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+  .step-form .step-q:focus { outline: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .final .step-consent a, .final .micro a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ---------- Footer legal links ---------- */
+  .footer-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  .footer-legal a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+  .footer-legal a:hover { color: var(--ink); }
+  .footer-contact { color: var(--ink-soft); font-size: 13px; }
+  .footer-contact a { text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ---------- Legal pages ---------- */
+  .legal-nav { position: static; }
+  .legal-nav .nav-inner { min-height: 88px; }
+  .legal-nav .nav-cta-wrap { margin-left: auto; }
+  .legal { padding: 48px 0 96px; }
+  .legal .container { max-width: 760px; }
+  .legal h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.14; margin: 0 0 12px; }
+  .legal .updated { color: var(--ink-soft); font-size: 14px; margin: 0 0 36px; }
+  .legal h2 { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; margin: 44px 0 12px; }
+  .legal h3 { font-size: 18px; line-height: 1.3; margin: 26px 0 8px; font-family: 'Geist', sans-serif; font-weight: 600; }
+  .legal p, .legal li { color: var(--ink); font-size: 16.5px; line-height: 1.7; }
+  .legal ul { padding-left: 22px; }
+  .legal li { margin: 6px 0; }
+  .legal a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+  .legal .note { background: var(--bg-soft); border-left: 3px solid var(--blue); border-radius: 6px; padding: 14px 18px; }
+  .legal table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 12px 0; }
+  .legal th, .legal td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .legal th { font-weight: 600; }
+  @media (max-width: 560px) { .legal table, .legal thead, .legal tbody, .legal tr, .legal th, .legal td { display: block; } .legal thead { display: none; } .legal td { border: 0; padding: 4px 0; } .legal tr { border-bottom: 1px solid var(--line); padding: 10px 0; } .legal td:first-child { font-weight: 600; } }
+  .footer-bottom { flex-basis: 100%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 24px; border-top: 1px solid var(--line); padding-top: 18px; }
+  /* In-text links must not rely on colour alone (WCAG 1.4.1) */
+  .faq-a-inner a, .tier p a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+  main:focus, section:focus { outline: none; }

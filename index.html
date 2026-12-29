@@ -18,13 +18,13 @@
 <meta name="twitter:title" content="ProgressAI: AI Process Assessments for HVAC Companies" />
 <meta name="twitter:description" content="We look at how work moves through your HVAC business, then show you what can run itself, what shouldn't, and what each change would actually take. From $0." />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Headland+One&display=swap" rel="stylesheet" />
+<script>document.documentElement.className += " js";</script>
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
 
 <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <nav class="nav" id="nav">
   <div class="container nav-inner">
@@ -39,7 +39,7 @@
     </ul>
     <div class="nav-cta-wrap">
       <div class="lang-switch">
-        <a href="/fr/" id="langToggle" hreflang="fr" aria-label="Passer au français">FR</a>
+        <a href="/fr/" id="langToggle" hreflang="fr" lang="fr" aria-label="FR, passer au français">FR</a>
       </div>
       <a href="#book" class="btn btn-primary btn-small">Get your assessment <span class="arr">→</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span></button>
@@ -57,6 +57,7 @@
   </ul>
 </div>
 
+<main id="main">
 <header class="hero">
   <div class="container hero-split">
     <div class="hero-copy">
@@ -128,7 +129,7 @@
   <div class="container">
     <div class="section-head" style="text-align:center; max-width:720px; margin-left:auto; margin-right:auto;">
       <h2 class="reveal" style="--delay:.08s">The call that comes in while you’re under a furnace.</h2>
-      <p class="reveal" style="--delay:.16s">Here's one of the most common things we find, and what changing it actually looks like.</p>
+      <p class="reveal" style="--delay:.16s">Here's a common gap in small service businesses, and what changing it could look like.</p>
     </div>
     <div class="ba-grid reveal" style="--delay:.2s">
       <div class="ba-card bad">
@@ -144,10 +145,10 @@
           <text x="225" y="82" text-anchor="middle" font-family="Geist,sans-serif" font-size="11" fill="#69645E">no callback</text>
           <path d="M288 67 h36" stroke="#A39E97" stroke-width="2" fill="none" marker-end="url(#arrBad)"/>
           <rect x="328" y="40" width="110" height="54" rx="12" fill="#FDF3E1" stroke="#EFD9A6"/>
-          <text x="383" y="65" text-anchor="middle" font-family="Geist,sans-serif" font-size="12.5" font-weight="600" fill="#9A6B12">You find out</text>
-          <text x="383" y="82" text-anchor="middle" font-family="Geist,sans-serif" font-size="11" fill="#B07D22">never</text>
+          <text x="383" y="65" text-anchor="middle" font-family="Geist,sans-serif" font-size="12.5" font-weight="600" fill="#8A5E10">You find out</text>
+          <text x="383" y="82" text-anchor="middle" font-family="Geist,sans-serif" font-size="11" fill="#8A5E10">never</text>
         </svg>
-        <p class="ba-caption">Nobody leaves a voicemail anymore. They call the next name on the list, and you never know it happened. That's the part that bothers most owners: not the lost job, the not knowing.</p>
+        <p class="ba-caption">Many callers don't leave a voicemail. They call the next name on the list, and you never know it happened. For a lot of owners, that's the worst part: not the lost job, the not knowing.</p>
       </div>
       <div class="ba-card">
         <h3><span class="ba-taggood">After</span></h3>
@@ -159,13 +160,13 @@
           <path d="M126 67 h36" stroke="#2D6FF0" stroke-width="2" fill="none" marker-end="url(#arrGood)"/>
           <rect x="166" y="40" width="118" height="54" rx="12" fill="#E8EFFE" stroke="#C9DCFB"/>
           <text x="225" y="65" text-anchor="middle" font-family="Geist,sans-serif" font-size="12.5" font-weight="500" fill="#1A5BD9">Automatic text</text>
-          <text x="225" y="82" text-anchor="middle" font-family="Geist,sans-serif" font-size="11" fill="#2D6FF0">sent back</text>
+          <text x="225" y="82" text-anchor="middle" font-family="Geist,sans-serif" font-size="11" fill="#1A5BD9">sent back</text>
           <path d="M288 67 h36" stroke="#2D6FF0" stroke-width="2" fill="none" marker-end="url(#arrGood)"/>
           <rect x="328" y="40" width="110" height="54" rx="12" fill="#E7F6EC" stroke="#BEE4C9"/>
-          <text x="383" y="65" text-anchor="middle" font-family="Geist,sans-serif" font-size="12.5" font-weight="600" fill="#1E7E38">You call back</text>
-          <text x="383" y="82" text-anchor="middle" font-family="Geist,sans-serif" font-size="11" fill="#2E8B4C">when you're out</text>
+          <text x="383" y="65" text-anchor="middle" font-family="Geist,sans-serif" font-size="12.5" font-weight="600" fill="#24733A">You call back</text>
+          <text x="383" y="82" text-anchor="middle" font-family="Geist,sans-serif" font-size="11" fill="#24733A">when you're out</text>
         </svg>
-        <p class="ba-caption">A text goes out in seconds saying you're on a job and will call back. The customer waits instead of dialing the next number. You still handle the call yourself, just on your schedule rather than theirs.</p>
+        <p class="ba-caption">A text goes out in seconds saying you're on a job and will call back. The customer has a reason to wait instead of dialing the next number. You still handle the call yourself, just on your schedule rather than theirs.</p>
       </div>
     </div>
   </div>
@@ -289,7 +290,7 @@
       </div>
 
       <div class="tier popular">
-        <span class="tier-tag">Most popular</span>
+        <span class="tier-tag">Recommended</span>
         <div class="tier-name">Full Assessment</div>
         <div class="tier-price">$500</div>
         <p class="tier-desc">The full assessment. How work moves through your business today, what can be automated and what shouldn't be, how each tool works in practice, what it costs, and a 90-day order of operations. Includes a 60-minute call and a written report.</p>
@@ -322,7 +323,7 @@
       <div class="tier">
         <div class="tier-name">Custom Assessment</div>
         <div class="tier-price">Custom</div>
-        <p class="tier-desc">For larger teams: 20+ people or multiple locations. More people and more locations mean more places where work is still done by hand. We scope these case by case. Typically starts around $1,500 depending on locations and call volume.</p>
+        <p class="tier-desc">For larger teams: 20+ people or multiple locations. More people and more locations mean more places where work is still done by hand. We scope these case by case. Expect a starting point around $1,500, depending on locations and call volume.</p>
         <ul class="tier-list">
           <li>Everything in the full assessment, scoped to your size</li>
           <li>Multi-location coverage</li>
@@ -354,7 +355,7 @@
           <span>I’ve tried AI tools before and nothing stuck.</span>
           <span class="faq-icon" aria-hidden="true"></span>
         </button>
-        <div class="faq-a"><div class="faq-a-inner">That's the usual story. Most owners have an account somewhere they stopped opening. The gap isn't the tools, it's that nobody set them up around how your shop actually runs. That's the whole point of the assessment: what to turn on, in what order, and what to leave alone.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">That's a common story. A lot of owners have an account somewhere they stopped opening. The gap isn't the tools, it's that nobody set them up around how your shop actually runs. That's the whole point of the assessment: what to turn on, in what order, and what to leave alone.</div></div>
       </div>
       <div class="faq reveal" style="--delay:.08s">
         <button class="faq-q" aria-expanded="false">
@@ -368,7 +369,7 @@
           <span>What if the assessment doesn’t find real time to save?</span>
           <span class="faq-icon" aria-hidden="true"></span>
         </button>
-        <div class="faq-a"><div class="faq-a-inner">Then you pay nothing. If the assessment doesn't find at least 3 hours a week of manual work that could run on its own, calculated from your own numbers, we refund it. No forms, no argument. That guarantee covers the $500 assessment.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Then you pay nothing. If the assessment doesn't find at least 3 hours a week of manual work that could run on its own, calculated from your own numbers, we refund it. No forms, no argument. That guarantee covers the $500 assessment. Details are in our <a href="/refund-policy.html">refund policy</a>.</div></div>
       </div>
       <div class="faq reveal" style="--delay:.15s">
         <button class="faq-q" aria-expanded="false">
@@ -459,7 +460,7 @@
       <fieldset class="step" data-step="6">
         <legend class="step-q" tabindex="-1">Anything else we should know? <span class="opt">(optional)</span></legend>
         <textarea id="cf-message" name="message" rows="4" aria-label="Anything else we should know?" placeholder="e.g. a question about the assessment, or what you have already tried"></textarea>
-        <p class="micro step-consent">By sending this, you agree that ProgressAI may email you about your assessment request. We do not sell or share your information, and you can ask us to delete it at any time.</p>
+        <p class="micro step-consent">By sending this, you agree that ProgressAI may email you about your request. Your answers are delivered through FormSubmit, a form service based in the United States, then kept in our email inbox. We never sell your information, and you can ask us to see, correct or delete it at any time. See our <a href="/privacy.html">privacy policy</a>.</p>
       </fieldset>
       <div class="step-nav">
         <button type="button" class="btn step-back" hidden>&larr; Back</button>
@@ -470,14 +471,27 @@
     <div class="micro reveal" style="--delay:.28s">No payment now. We will email you to confirm the details, usually within one business day.</div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="container footer-inner">
-    <a href="/" class="logo">
+    <a href="/" class="logo" aria-label="ProgressAI home">
       <span class="logo-mark"><img src="progressai_logo_hd.png" alt="ProgressAI" /></span>
     </a>
-    <div class="footer-meta">AI partner for HVAC shops · Serving Quebec and Ontario · progressai.ca</div>
-    <div class="footer-copy">© 2026 ProgressAI</div>
+    <div class="footer-meta">AI partner for HVAC shops · Based in Montreal, serving Quebec and Ontario</div>
+    <div class="footer-contact">Questions or privacy requests: <a href="mailto:samuel@progressai.ca">samuel@progressai.ca</a></div>
+    <div class="footer-bottom">
+      <nav aria-label="Legal">
+        <ul class="footer-legal">
+        <li><a href="/privacy.html">Privacy policy</a></li>
+        <li><a href="/terms.html">Terms and conditions</a></li>
+        <li><a href="/refund-policy.html">Refund policy</a></li>
+        <li><a href="/cookies.html">Cookie policy</a></li>
+        <li><a href="/accessibility.html">Accessibility</a></li>
+        </ul>
+      </nav>
+      <div class="footer-copy">© 2026 ProgressAI. All rights reserved.</div>
+    </div>
   </div>
 </footer>
 

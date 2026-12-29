@@ -42,8 +42,20 @@
 
   const drawer = document.getElementById('drawer');
   const menuBtn = document.getElementById('menuBtn');
-  menuBtn && menuBtn.addEventListener('click', () => drawer.classList.toggle('open'));
-  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+  const setDrawer = (open) => {
+    if (!drawer || !menuBtn) return;
+    drawer.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  if (drawer && menuBtn) {
+    menuBtn.setAttribute('aria-controls', 'drawer');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.addEventListener('click', () => setDrawer(!drawer.classList.contains('open')));
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) { setDrawer(false); menuBtn.focus(); }
+    });
+  }
 
   if (prefersReduced) {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
@@ -92,9 +104,14 @@
     counts.forEach(el => cio.observe(el));
   }
 
-  document.querySelectorAll('.faq').forEach(faq => {
+  document.querySelectorAll('.faq').forEach((faq, i) => {
     const q = faq.querySelector('.faq-q');
     const a = faq.querySelector('.faq-a');
+    a.id = a.id || 'faq-a-' + (i + 1);
+    q.id = q.id || 'faq-q-' + (i + 1);
+    q.setAttribute('aria-controls', a.id);
+    a.setAttribute('role', 'region');
+    a.setAttribute('aria-labelledby', q.id);
     q.addEventListener('click', () => {
       const isOpen = faq.classList.contains('open');
       document.querySelectorAll('.faq.open').forEach(other => {
@@ -196,8 +213,19 @@
       progress.hidden = false;
       nextBtn.addEventListener('click', () => go(1));
       backBtn.addEventListener('click', () => go(-1));
+      // Auto-advance only when a card is clicked or tapped. Keyboard users move
+      // through a radio group with the arrow keys, which also fires "change", so
+      // advancing on every change would yank them to the next question mid-choice
+      // (WCAG 3.2.2). They confirm with Enter or the Next button instead.
+      let pointerPick = false;
+      contactForm.addEventListener('pointerdown', (e) => {
+        if (e.target.closest && e.target.closest('.opt-card')) pointerPick = true;
+      });
       contactForm.addEventListener('change', (e) => {
         if (e.target.type !== 'radio') return;
+        const byPointer = pointerPick;
+        pointerPick = false;
+        if (!byPointer) return;
         clearTimeout(advanceTimer);
         advanceTimer = setTimeout(() => go(1), prefersReduced ? 0 : 280);
       });
@@ -242,7 +270,11 @@
       const id = a.getAttribute('href');
       if (id.length > 1 && document.querySelector(id)) {
         e.preventDefault();
-        document.querySelector(id).scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        const target = document.querySelector(id);
+        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        // Move keyboard focus too, so the skip link and in-page links work for keyboard users.
+        if (!target.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
       }
     });
   });
