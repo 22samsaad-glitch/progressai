@@ -69,9 +69,11 @@ All "Book a Free Strategy Call" buttons link to `#book`.
 
 ## Nav layout note
 
-The nav is `.nav-inner` flex with three children: logo, `.nav-links`, `.nav-cta-wrap`. `.nav-links` uses `margin: 0 auto 0 48px` so the menu sits 48px to the right of the logo and the CTA is pushed to the far right by the `auto` right margin. **Do not** revert to `justify-content: space-between` distribution — it creates a stretched gap between logo and menu.
+The nav is `.nav-inner` flex with three children: logo, `.nav-links`, `.nav-cta-wrap`. `.nav-links` uses `margin: 0 auto 0 48px` so the menu sits 48px to the right of the logo and the CTA is pushed to the far right by the `auto` right margin. **Do not** revert to `justify-content: space-between` distribution, or to a `1fr auto 1fr` grid that centres the menu on the page (that came back once and made the menu look pushed right). Under 1120px the menu gap tightens to 1.6rem / 32px; under 960px the menu button replaces the links (the French links need the room).
 
 Nav sizing: `.nav-inner { min-height: 88px; padding: 12px 0; overflow: visible; }`. Logo img `max-height: 60px` in nav, `28px` in footer. Hero `padding-top: calc(88px + clamp(60px, 9vw, 120px))` must stay in sync with the nav height. Mobile drawer `inset: 88px 0 0 0` likewise.
+
+Centred section heads (inline `text-align:center` on `.section-head`) also centre their paragraph box via `.section-head[style*="text-align:center"] p { margin: auto }`. Without it the 640px paragraph hugs the left of the 760px head and the text looks shifted left.
 
 ## Bilingual (FR / EN) — SUPERSEDED
 
